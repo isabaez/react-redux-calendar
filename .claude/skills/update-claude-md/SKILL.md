@@ -129,3 +129,5 @@ propose adding it.
 - Stack (2016): React 0.14 (`React.createClass`, CommonJS `require`), Redux 3, react-redux 4, webpack 1 with babel 6 and react-hot-loader 1, Express 4 with Mongoose 4 and connect-mongo sessions. No tests; `npm run lint` points at a `src/` folder that doesn't exist.
 - `node_modules/` is committed (about 15,400 files) and there's no `.babelrc`, so a fresh build fails on JSX until one is added.
 - The project is slated for a full revamp; conventions describe the current code until that lands.
+- Rules files (sources checked 2026-12-01): `react.md` (`client/**/*.js`: purity, immutability, list keys, hooks), `redux.md` (actions, reducers, `client/index.js`: Redux style guide essentials and the revamp's Toolkit target), `accessibility.md` (components and `public/*.html`: form labels, button types, feedback, unique ids). Official pages used: react.dev rules and rendering-lists, the Redux style guide, the WAI forms tutorials (labels, notifications), MDN `<button>`.
+- Line budget: CLAUDE.md about 175 lines at setup; keep it under 200. No convention exceptions approved.
