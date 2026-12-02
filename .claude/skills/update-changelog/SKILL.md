@@ -122,5 +122,5 @@ dev: merge the changelog PR, then open the `[ production deploy ]` PR. If you ha
 
 <!-- Filled in by /init-project. Facts this skill needs: the production and QA branch names; public or private; history notes (import PRs, refs that are PR numbers rather than issues); anything unusual about releases. Facts only; nothing sensitive in a public repo. -->
 - Production branch: `master`; QA branch: `beta`. Public repo.
-- History: two "Initial commit"s on 2019-03-05 (the second imports the whole 2016 course exercise, `node_modules/` included). No PRs, tags or releases before the Claude Code setup; refs in history are commits, not PR numbers.
+- History: two "Initial commit"s on 2019-03-05 (the second imports the whole 2016 course exercise, `node_modules/` included). No PRs, tags or releases before the Claude Code setup; refs in history are commits, not PR numbers. The backfill left out `69a4c4a` (an empty README and `.gitattributes`, scaffold only) and wrote the import as the 2019-03-05 release.
 - The project is slated for a full revamp, so expect the first real release entries to describe a rewrite rather than incremental changes.
