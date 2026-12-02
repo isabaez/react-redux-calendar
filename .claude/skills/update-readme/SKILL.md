@@ -88,7 +88,7 @@ propose adding it.
 ## This project
 
 <!-- Filled in by /init-project. README size and whether audits fan out; which existing sections map to the four required parts; sections tied to code (e.g. a setup section that must match service files); numbers or counts that must stay current. Facts only; nothing sensitive in a public repo. -->
-- README.md is about 25 KB and is the original 2016 course handout ("Pair Programming Exercise: Redux Calendar": Goal, Instructions, Steps 1–7, bonuses, suggested reading). Above ~15 KB, so audits fan out.
-- None of the four required parts exist as such: the handout's Goal maps loosely to the introduction and its Instructions to local setup; there is no directory layout or Claude Code section.
-- The setup instructions (env vars `SECRET` and `MONGODB_URI`, `npm start`) must match `server.js` and `package.json`.
-- The handout links four screenshots under `img/` and an external diagram; keep or drop them together.
+- README.md is about 28 KB: an intro, `## Running it` and `## Directory layout` added at setup, then the original 2016 course handout (`## Goal` through `## Suggested reading`), with `## Working with Claude Code` just before Suggested reading. Above ~15 KB, so audits fan out (or read the top sections directly: the handout below them is exercise instructions, not claims about the code).
+- Required parts: intro (the paragraph under the title), local setup (`## Running it`), directory layout (`## Directory layout`), Claude (`## Working with Claude Code`).
+- Tied to code: `## Running it` must match `server.js` (env vars, port) and `package.json` (`start`, `lint`); `## Directory layout` must match the tree; the intro's "unfinished" state changes with the revamp.
+- The handout's doc links (facebook.github.io/react, redux.js.org/docs) are old URLs, left for the revamp by the dev's choice; `img/` screenshots belong to the handout.
