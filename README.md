@@ -1,8 +1,38 @@
 # Pair Programming Exercise: Redux Calendar
 
-> A foreword to Windows users: please make sure you are using an LTS version of
-> Node (the latest LTS release is 4.4.7). Verify that you are using the correct
-> version with `node --version`.
+A five-day week calendar in React and Redux with an Express and MongoDB backend, written as a 2016 pair-programming
+exercise and committed unfinished: the week and the edit panel render, but created events don't show up yet and
+the REST routes are stubs. A full revamp into a static demo is planned. Everything from [Goal](#goal) on is the
+original exercise handout.
+
+## Running it
+
+- **Prerequisites:** Node (the committed webpack 1 and babel 6 toolchain builds on current Node) and, for the
+  server, a MongoDB instance.
+- **Don't run `npm install`:** `node_modules/` is committed, and an install rewrites thousands of tracked files.
+- **Add a `.babelrc`** at the repo root before the first build (it was never committed):
+  `{"presets":["es2015","react","stage-0"]}`.
+- **Run the server:** set the `SECRET` and `MONGODB_URI` environment variables, then `npm start`. It runs
+  `server.js` through nodemon, compiles the client in memory and answers on http://localhost:3000 (`PORT` changes
+  it).
+- **Build the client only:** `node node_modules/webpack/bin/webpack.js` writes `dist/bundle.js`.
+- There are no tests yet, and `npm run lint` lints a `src/` folder that doesn't exist.
+
+## Directory layout
+
+```text
+server.js           Express server: sessions, the webpack middleware, static files, the /api routes
+routes/api.js       REST endpoints for events (GET works; PUT, POST and DELETE are stubs)
+models/event.js     Mongoose Event model
+client/index.js     creates the Redux store and renders the app
+client/actions/     action types and creators (ADD_EVENT)
+client/reducers/    the single reducer: events grouped by weekday
+client/components/  App, Calendar, Day, Event and EditPanel
+public/             index.html and Bootstrap 3 (the calendar's own styles are at the end of it)
+img/                screenshots used by the handout below
+webpack.config.js   the dev bundle config (hot reloading)
+node_modules/       committed dependencies from 2016
+```
 
 ## Goal
 
@@ -47,9 +77,9 @@ and which are used by the backend.
 
 Fire up your server now and make sure everything is working. Note that you'll
 need to pass in a couple of environment variables such as `SECRET` and
-`MONGODB_URI` as in previous projects. The scaffold includes a complete Redux
-flow: if you click on the button, an action is triggered which updates the
-store, and then the app is re-rendered with the updated data.
+`MONGODB_URI` as in previous projects. The scaffold wires one Redux action,
+`ADD_EVENT`, from the edit panel to the store; in this repo's unfinished state the
+new event isn't rendered yet and the button reloads the page.
 
 ## Step 1. Static frontend
 
@@ -644,6 +674,33 @@ to solve this. Feel free to choose a reasonable, simple solution.
 - Allow the user to invite other users to their events
 - Import a user's calendar data from Facebook or Google
 - Try _writing_ the data back to Facebook or Google
+
+## Working with Claude Code
+
+This project is set up for [Claude Code](https://code.claude.com/docs). [CLAUDE.md](CLAUDE.md) holds the rules
+Claude follows here; [CONTRIBUTING.md](CONTRIBUTING.md) describes the same workflow for people.
+
+**Skills** (run with `/<name>`, or Claude runs them when they apply):
+- `/update-changelog`: the dev runs it before a production deploy to write the release notes in CHANGELOG.md.
+- `/update-readme`: checks this README against the code and fixes what drifted.
+- `/update-claude-md`: keeps CLAUDE.md accurate; `/update-claude-md deep` audits it thoroughly.
+- `/update-contributing`: keeps CONTRIBUTING.md in step with the workflow.
+
+**Agents** (Claude runs them before opening a pull request):
+- `test-engineer`: writes and runs tests for changed logic (this project has no runner yet, so it proposes one).
+- `code-reviewer`: reviews a branch against `develop` for bugs, regressions and the conventions.
+- `security-auditor`: checks changes for security problems and, in this public repo, sensitive information.
+- `docs-reviewer`: checks README.md, CLAUDE.md and CONTRIBUTING.md against the change.
+- `accessibility-auditor`: audits UI changes against WCAG 2.2 AA in the running app.
+- `design-reviewer`: reviews UI changes for layout and consistency, after the accessibility audit.
+- `workstream-builder`: builds one sub-branch of a big change inside its own worktree.
+
+**Rules:** `.claude/rules/` holds `react.md` (components), `redux.md` (actions, reducers and the store) and
+`accessibility.md` (the form and the week view), which load with matching files, and `git-workflow.md`, the full
+git workflow, which loads in every session.
+
+**Hooks:** a git guard blocks the git and gh commands the workflow never allows (merging into `develop` or
+`master`, force pushes, discarding uncommitted work, editing CHANGELOG.md outside a release branch, …).
 
 ## Suggested reading
 
